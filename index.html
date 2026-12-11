@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f26a1b">
 <title>Trắc nghiệm kho VLNCN</title>
-<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu riêng cho thủ kho và cho bảo vệ kho. Người làm chọn đáp án và thấy ngay đúng sai kèm lời giải, rồi xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
+<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu riêng cho thủ kho và cho bảo vệ kho. Người làm chọn đáp án và thấy ngay đúng sai kèm giải thích và mẹo nhớ, rồi xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -83,12 +84,16 @@ ol.qs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
 .op input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--or);flex:none}
 .op:has(input:checked){border-color:var(--or);background:var(--or2)}
 .done .op{cursor:default}
-.op.right{border-color:var(--ok);background:var(--okb)}
-.op.wrong{border-color:var(--no);background:var(--nob)}
+.done .op.right{border-color:var(--ok);background:var(--okb)}
+.done .op.wrong{border-color:var(--no);background:var(--nob)}
 .op .tag{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
 .op.right .tag{color:var(--ok)}.op.wrong .tag{color:var(--no)}
-.ex{display:none;margin:10px 0 0;font-size:15px;color:var(--mut);border-left:3px solid var(--or);padding-left:10px}
-.done .ex{display:block}
+.fb{display:none;margin-top:10px}
+.done .fb{display:grid;gap:8px}
+.ex,.tip{margin:0;font-size:15px;line-height:1.5;padding:10px 12px;border-radius:10px}
+.ex{border-left:3px solid var(--line);color:var(--ink)}
+.tip{background:var(--or2);border-left:3px solid var(--or)}
+.ex b,.tip b{white-space:nowrap}
 .q.miss h3::after{content:"Chưa chọn";margin-left:8px;font-size:13px;color:var(--no);font-weight:700}
 .only-wrong .q.good{display:none}
 </style>
@@ -101,8 +106,25 @@ ol.qs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
 .prog i{display:block;height:100%;width:0;background:var(--or);transition:width .25s}
 .cnt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px;margin:28px 0 90px}
+label,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:600px){
+.dia{display:none}
+.top .wrap{grid-template-columns:minmax(0,1fr);padding-block:18px}
+.top h1{font-size:26px}
+.top p{font-size:15px}
+.tabs{gap:6px;padding-top:14px}
+.tab{flex:1 1 0;padding:8px 10px}
+.q{padding:14px 12px;border-radius:12px}
+.q h3{font-size:16px}
+.op{padding:12px 10px;gap:10px}
+.op input{width:22px;height:22px;margin-top:1px}
+.bar .wrap{gap:8px}
+.cnt{font-size:14px;flex:1 1 100%}
+.bar .btn{flex:none}
+.res{padding:14px}
+}
 </style>
- <p class="note">Câu hỏi soạn theo QCVN 01:2019/BCT, Luật 42/2024, NĐ 181/2024, TT 23/2024/TT-BCT và tài liệu huấn luyện người quản lý kho VLNCN. Chọn đáp án là biết ngay đúng hay sai, kèm lời giải. Thứ tự đáp án được đảo mỗi lần làm. Bài làm dở được giữ lại trên máy này.</p>
+ <p class="note">Câu hỏi soạn theo QCVN 01:2019/BCT, Luật 42/2024, NĐ 181/2024, TT 23/2024/TT-BCT và tài liệu huấn luyện người quản lý kho VLNCN. Chọn đáp án là biết ngay đúng hay sai, kèm giải thích và mẹo nhớ. Thứ tự đáp án được đảo mỗi lần làm. Bài làm dở được giữ lại trên máy này.</p>
 </main>
 
 <div class="bar"><div class="wrap" style="max-width:820px;padding:0 max(16px,4vw)">
@@ -199,6 +221,92 @@ const BANK={
 ["Xe chở VLNCN gặp sự cố, tai nạn trên đường thì người áp tải, người lái phải:","Khoanh vùng an toàn, cảnh báo, ngăn người tụ tập và xâm nhập, thông báo chính quyền địa phương",["Bỏ xe đi","Gọi người đến xem","Tự sửa giữa đường"],"Để được hỗ trợ, xử lý kịp thời."]
 ]}};
 
+const TIPS={
+"thu-kho":[
+"Luật mới mang số 42, năm 2024. Thấy năm 2017 là luật cũ.",
+"Ký ngày cuối năm 2024, chạy từ ngày đầu năm 2025.",
+"Quy chuẩn số 01, năm 2019. TCVN 9385 là chuyện chống sét.",
+"Thủ kho nhóm 3, bảo vệ nhóm 6: bảo vệ gấp đôi số nhóm của thủ kho.",
+"Ba số của giấy chứng nhận: thi 6/10, cấp trong 5 ngày, dùng 2 năm.",
+"Ngầm 1 mét, hầm lò 15 mét: càng sâu càng nhiều đất.",
+"Mở hòm 50, cạy hòm gỗ 15.",
+"Nghỉ nửa ngày (12 giờ) là phải niêm phong.",
+"Nhóm A nguy hiểm nhất nên chứa ít: 60 tấn. Nhóm khác gấp đôi: 120 tấn.",
+"720 = 6 × 120: cụm tiêu thụ bằng sáu nhà kho thường.",
+"Tường 22 cm (một bức gạch 220), chịu lửa 60 phút (một giờ).",
+"Cặp 3-2: cao su 3 mm, gờ 2 cm.",
+"Biển cấm lửa 50 m, cấm hút thuốc 100 m.",
+"Đèn cầm tay 12 V như ắc quy xe máy; đèn cố định 220 V là điện nhà.",
+"Cao áp cách kho 30 m.",
+"Thu sét 10 Ω, tĩnh điện 5 Ω: tĩnh điện bằng một nửa.",
+"Thủ kho nhìn mỗi tháng, đơn vị đo mỗi năm trước mùa mưa bão.",
+"Thu sét đứng cột riêng, không cưỡi lên mái kho.",
+"Âm là thiếu oxy ra CO (một chữ O); dương là thừa oxy ra NO.",
+"AD1 phần lớn là phân đạm (amoni nitrat) 82%.",
+"ANFO là 1.5D: số 5 là rất kém nhạy, chữ D là thuốc nổ thường.",
+"B là kíp, chỉ đi với B và S (S = Safe, đóng gói an toàn).",
+"Kho tiêu thụ chỉ nhìn và đo; kho dự trữ mới thử nổ.",
+"Thuốc nổ 3 tháng, phụ kiện 6 tháng: phụ kiện gấp đôi.",
+"Đốt: 10 kg một đống, dẫn lửa 5 m, đặt cuối gió.",
+"Nhũ tương chịu nước nên không hòa tan được, phải làm mất tác dụng.",
+"Đá màu xanh, than màu vàng như lửa than, trắng là trên mặt đất.",
+"Một thùng 40 kg vừa sức một người vác.",
+"Kíp lên giá 1,6 m; thuốc nổ chồng 1,8 m: kíp thấp hơn.",
+"Lối đi 1,3 m vừa đủ người khiêng thùng.",
+"Mang cả thuốc lẫn kíp chỉ 12 kg (một tá), không chung túi.",
+"Hết ca xe ra xa 50 m.",
+"Sổ: đánh số trang, giáp lai, mỗi loại một trang, ngày nào ghi tồn ngày đó.",
+"Bốn bản: kho 1, người nhận 1, kế toán 2.",
+"Không có chữ ký mẫu ở kho thì không phát.",
+"Thủ kho cần hai giấy: an toàn VLNCN và PCCC.",
+"Ngoài hàng rào là việc của bảo vệ, trong kho là việc của thủ kho.",
+"Bảo vệ cầm vũ khí nên thỏa thuận với công an tỉnh.",
+"Số ô càng nhỏ càng nguy: 1–8 là dừng.",
+"Báo, gọi, sơ tán trước; chữa cháy sau.",
+],
+"bao-ve":[
+"Thủ kho nhóm 3, bảo vệ nhóm 6.",
+"Người phục vụ: ai trực tiếp gác, bốc, chở, áp tải, lái xe, lấy mẫu.",
+"Đạt khi đúng từ 6/10.",
+"Giấy chứng nhận dùng 2 năm.",
+"Luật số 42, năm 2024.",
+"Kho thuốc nổ không bao giờ vắng người gác: 24/24.",
+"Có vũ khí, có trạm gác thì hỏi công an tỉnh.",
+"Trạm gác và chó gác đều do công an tỉnh thỏa thuận.",
+"Chó phải nhốt hoặc xích ở trạm cố định.",
+"Tín hiệu, hiệu lệnh do cấp trên duyệt, không tự đặt.",
+"Trạm gác phải gọi được 3 nơi: lãnh đạo, PCCC, công an.",
+"Bảo vệ giữ cửa, thủ kho giữ hàng.",
+"Bốn điều: khỏe, có nghiệp vụ, thạo vũ khí, hiểu VLNCN.",
+"Nhận ca kiểm 3 thứ: liên lạc, tín hiệu, PCCC.",
+"Hàng rào là của bảo vệ.",
+"Trong hàng rào bừa bộn (phơi đồ) là lỗi của bảo vệ.",
+"Lửa cách 100 m, biển cách 50 m.",
+"Biển đặt xa, trên đường vào, quá 50 m.",
+"Ngoài trời chữ to gấp đôi: 15 cm; trong nhà 7 cm.",
+"Cháy nổ là màu đỏ.",
+"Số là mức nguy hiểm, chữ là nhóm được để chung.",
+"Chỉ mở kho khi cấp phát hoặc kiểm tra.",
+"Nghỉ 12 giờ là niêm phong.",
+"Bãi nổ không giữ thuốc qua đêm.",
+"Bãi trống tối đa 20 ngày.",
+"Quanh bãi 50 m dọn sạch đồ cháy.",
+"Ga, bến: 25 m và 5 ngày.",
+"Bốc dỡ: có biển, có người gác, không có người lạ.",
+"Đêm chỉ dùng đèn điện; đồ điện thường cách 50 m.",
+"Xe chở thuốc nổ luôn có người áp tải.",
+"Đoàn xe: áp tải ở xe đầu và xe cuối.",
+"Gas dễ cháy nổ nên cấm.",
+"Dừng xe xa dân 200 m.",
+"Gặp cháy: cách đám cháy 200 m, cách ngọn lửa 50 m.",
+"Cao tốc tối đa 80 km/h.",
+"Lên xuống dốc 300 m, đường bằng 50 m.",
+"Sửa xe: dỡ hết, để cách 100 m.",
+"Mở niêm phong toa phải có người áp tải.",
+"Hòm hỏng: lập biên bản và đưa ra xa 50 m.",
+"Sự cố trên đường: khoanh vùng, cảnh báo, báo chính quyền.",
+]};
+
 const LS="vlncn-quiz-v1";
 let store={};try{store=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){store={}}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
@@ -229,11 +337,12 @@ function qHtml(i){
  const cls=["q",shown?"done":"",shown?(ok?"good":"bad"):"",S.done&&a==null?"miss":""].join(" ");
  const ops=S.order[i].map((o,j)=>{
   let c="op",tag="";
-  if(shown){if(o===q[1]){c+=" right";tag=o===a?"Đúng":"Đáp án đúng"}else if(o===a){c+=" wrong";tag="Sai"}}
+  if(shown){if(o===q[1]){c+=" right";tag="Đúng"}else if(o===a){c+=" wrong";tag="Sai"}}
   return `<label class="${c}"><input type="radio" name="q${i}" id="${key}-q${i}-${j}" value="${j}" ${o===a?"checked":""} ${shown?"disabled":""}><span>${esc(o)}</span>${tag?`<span class="tag">${tag}</span>`:""}</label>`;
  }).join("");
  const verdict=a!=null?`<b style="color:var(--${ok?"ok":"no"})">${ok?"Đúng.":"Sai."}</b> `:"";
- return `<li class="${cls}" id="li-${i}"><h3><span>Câu ${i+1}.</span>${esc(q[0])}</h3>${ops}<p class="ex">${verdict}${esc(q[3])}</p></li>`;
+ const tip=(TIPS[key]||[])[i];
+ return `<li class="${cls}" id="li-${i}"><h3><span>Câu ${i+1}.</span>${esc(q[0])}</h3>${ops}<div class="fb"><p class="ex">${verdict}<b>Giải thích:</b> ${esc(q[3])}</p>${tip?`<p class="tip"><b>Mẹo nhớ:</b> ${esc(tip)}</p>`:""}</div></li>`;
 }
 
 function progress(){
