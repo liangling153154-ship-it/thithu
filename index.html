@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trắc nghiệm kho VLNCN</title>
-<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu riêng cho thủ kho và cho bảo vệ kho. Người làm chọn đáp án, nộp bài, xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
+<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu riêng cho thủ kho và cho bảo vệ kho. Người làm chọn đáp án và thấy ngay đúng sai kèm lời giải, rồi xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -102,7 +102,7 @@ ol.qs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
 .cnt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .note{color:var(--mut);font-size:13px;margin:28px 0 90px}
 </style>
- <p class="note">Câu hỏi soạn theo QCVN 01:2019/BCT, Luật 42/2024, NĐ 181/2024, TT 23/2024/TT-BCT và tài liệu huấn luyện người quản lý kho VLNCN. Thứ tự đáp án được đảo mỗi lần làm. Bài làm dở được giữ lại trên máy này.</p>
+ <p class="note">Câu hỏi soạn theo QCVN 01:2019/BCT, Luật 42/2024, NĐ 181/2024, TT 23/2024/TT-BCT và tài liệu huấn luyện người quản lý kho VLNCN. Chọn đáp án là biết ngay đúng hay sai, kèm lời giải. Thứ tự đáp án được đảo mỗi lần làm. Bài làm dở được giữ lại trên máy này.</p>
 </main>
 
 <div class="bar"><div class="wrap" style="max-width:820px;padding:0 max(16px,4vw)">
@@ -220,23 +220,27 @@ function render(){
  document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===key?"true":"false"));
  sub.textContent=B.sub;
  qs.classList.toggle("only-wrong",!!(S.done&&S.onlyWrong));
- qs.innerHTML=B.q.map((q,i)=>{
-  const a=S.ans[i];const ok=a===q[1];
-  const cls=["q",S.done?"done":"",S.done?(ok?"good":"bad"):"",S.done&&a==null?"miss":""].join(" ");
-  const ops=S.order[i].map((o,j)=>{
-   let c="op",tag="";
-   if(S.done){if(o===q[1]){c+=" right";tag="Đáp án đúng"}else if(o===a){c+=" wrong";tag="Bạn chọn"}}
-   return `<label class="${c}"><input type="radio" name="q${i}" id="${key}-q${i}-${j}" value="${j}" ${o===a?"checked":""} ${S.done?"disabled":""}><span>${esc(o)}</span>${tag?`<span class="tag">${tag}</span>`:""}</label>`;
-  }).join("");
-  return `<li class="${cls}"><h3><span>Câu ${i+1}.</span>${esc(q[0])}</h3>${ops}<p class="ex">${esc(q[3])}</p></li>`;
- }).join("");
+ qs.innerHTML=B.q.map((q,i)=>qHtml(i)).join("");
  progress();showRes();
 }
 
+function qHtml(i){
+ const S=state(key),q=BANK[key].q[i],a=S.ans[i],ok=a===q[1],shown=S.done||a!=null;
+ const cls=["q",shown?"done":"",shown?(ok?"good":"bad"):"",S.done&&a==null?"miss":""].join(" ");
+ const ops=S.order[i].map((o,j)=>{
+  let c="op",tag="";
+  if(shown){if(o===q[1]){c+=" right";tag=o===a?"Đúng":"Đáp án đúng"}else if(o===a){c+=" wrong";tag="Sai"}}
+  return `<label class="${c}"><input type="radio" name="q${i}" id="${key}-q${i}-${j}" value="${j}" ${o===a?"checked":""} ${shown?"disabled":""}><span>${esc(o)}</span>${tag?`<span class="tag">${tag}</span>`:""}</label>`;
+ }).join("");
+ const verdict=a!=null?`<b style="color:var(--${ok?"ok":"no"})">${ok?"Đúng.":"Sai."}</b> `:"";
+ return `<li class="${cls}" id="li-${i}"><h3><span>Câu ${i+1}.</span>${esc(q[0])}</h3>${ops}<p class="ex">${verdict}${esc(q[3])}</p></li>`;
+}
+
 function progress(){
- const S=state(key),n=Object.keys(S.ans).length,t=BANK[key].q.length;
- cnt.textContent=`${n}/${t} câu`;pi.style.width=(n/t*100)+"%";
- btn.textContent=S.done?"Làm lại đề này":"Nộp bài";
+ const S=state(key),B=BANK[key],t=B.q.length,keys=Object.keys(S.ans),n=keys.length;
+ const right=keys.filter(i=>S.ans[i]===B.q[i][1]).length;
+ cnt.textContent=`${n}/${t} câu · đúng ${right} · sai ${n-right}`;pi.style.width=(n/t*100)+"%";
+ btn.textContent=S.done?"Làm lại đề này":"Xem kết quả";
 }
 
 function showRes(){
@@ -254,14 +258,17 @@ function reset(){delete store[key];save();render();window.scrollTo({top:0,behavi
 qs.addEventListener("change",e=>{
  const r=e.target;if(r.type!=="radio")return;
  const S=state(key),i=+r.name.slice(1);
- S.ans[i]=S.order[i][+r.value];save();progress();
+ if(S.ans[i]!=null)return;
+ S.ans[i]=S.order[i][+r.value];save();
+ document.getElementById("li-"+i).outerHTML=qHtml(i);progress();
+ if(Object.keys(S.ans).length===BANK[key].q.length){S.done=true;save();showRes();progress();res.scrollIntoView({behavior:"smooth",block:"center"})}
 });
 
 btn.onclick=()=>{
  const S=state(key);
  if(S.done){reset();return}
  const left=BANK[key].q.length-Object.keys(S.ans).length;
- if(left>0&&btn.dataset.warn!=="1"){btn.dataset.warn="1";btn.textContent=`Còn ${left} câu trống – bấm lần nữa để nộp`;setTimeout(()=>{btn.dataset.warn="";progress()},4000);return}
+ if(left>0&&btn.dataset.warn!=="1"){btn.dataset.warn="1";btn.textContent=`Còn ${left} câu chưa làm – bấm lần nữa để xem kết quả`;setTimeout(()=>{btn.dataset.warn="";progress()},4000);return}
  btn.dataset.warn="";S.done=true;save();render();res.scrollIntoView({behavior:"smooth",block:"center"});
 };
 
