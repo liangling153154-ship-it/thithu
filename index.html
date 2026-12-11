@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trắc nghiệm kho VLNCN</title>
+<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu riêng cho thủ kho và cho bảo vệ kho. Người làm chọn đáp án, nộp bài, xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm safety exam sheet
+   IDEA the printed hazard-labelled answer sheet used at a training session
+   PICTURE the quiz itself, each question a card, a hazard diamond in the header band
+   COLOUR white ground, black ink, explosives orange band, green pass and red fail marks
+   TYPE Be Vietnam Pro 800 + Be Vietnam Pro
+   LAYOUT title band, tab switch, one column of questions, sticky progress bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#151515,#f1ede8);--mut:light-dark(#5c5852,#b3ada5);--line:light-dark(#dedad4,#38332e);--card:light-dark(#faf8f5,#1d1a17);--or:#f26a1b;--or2:light-dark(#fff0e6,#3a2416);--ok:light-dark(#127a3c,#4fd184);--okb:light-dark(#e4f5ea,#16301f);--no:light-dark(#c4231b,#ff7a70);--nob:light-dark(#fde7e5,#3a1916)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--or);color:#140a03}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:clamp(22px,4vw,40px)}
+.top h1{margin:0;font-size:clamp(30px,5vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.top p{margin:8px 0 0;font-size:16px;max-width:52ch}
+.dia{width:clamp(72px,12vw,108px);aspect-ratio:1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding-block:18px 6px}
+.tab{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:10px;background:transparent;color:var(--ink);font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.meta{color:var(--mut);font-size:14px;margin:6px 0 0}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Trắc nghiệm an toàn kho vật liệu nổ</h1>
+   <p>Hai đề, mỗi đề 40 câu. Đúng từ 24 câu (6/10) là đạt, theo ngưỡng cấp giấy chứng nhận của NĐ 181/2024.</p>
+  </div>
+  <svg class="dia" viewBox="0 0 100 100" aria-hidden="true">
+   <rect x="16" y="16" width="68" height="68" rx="4" transform="rotate(45 50 50)" fill="#fff" stroke="#140a03" stroke-width="4"/>
+   <rect x="22" y="22" width="56" height="56" rx="2" transform="rotate(45 50 50)" fill="none" stroke="#140a03" stroke-width="1.5"/>
+   <circle cx="50" cy="44" r="8" fill="#140a03"/>
+   <path d="M50 30v-6M60 36l5-4M40 36l-5-4M63 46h6M37 46h-6" stroke="#140a03" stroke-width="3" stroke-linecap="round"/>
+   <text x="50" y="72" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif" font-weight="800" font-size="13" fill="#140a03">1</text>
+  </svg>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t-thu-kho" data-k="thu-kho">Đề thủ kho</button>
+  <button class="tab" role="tab" id="t-bao-ve" data-k="bao-ve">Đề bảo vệ kho</button>
+ </div>
+ <p class="meta" id="sub"></p>
+
+<style>
+.res{margin:18px 0 0;border:2px solid var(--line);border-radius:14px;padding:18px 20px;display:none;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center}
+.res.on{display:grid}
+.res.pass{border-color:var(--ok);background:var(--okb)}
+.res.fail{border-color:var(--no);background:var(--nob)}
+.big{font-size:clamp(40px,8vw,60px);font-weight:800;line-height:1;white-space:nowrap}
+.res b{font-size:20px}
+.res .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:700}
+.btn.pri{background:var(--or);border-color:var(--or);color:#140a03}
+</style>
+ <section class="res" id="res" aria-live="polite"></section>
+
+<style>
+ol.qs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.q{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:16px 18px}
+.q h3{margin:0 0 10px;font-size:17px;line-height:1.4;font-weight:700}
+.q h3 span{color:var(--or);margin-right:6px}
+.op{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-top:8px;cursor:pointer;min-height:44px}
+.op input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--or);flex:none}
+.op:has(input:checked){border-color:var(--or);background:var(--or2)}
+.done .op{cursor:default}
+.op.right{border-color:var(--ok);background:var(--okb)}
+.op.wrong{border-color:var(--no);background:var(--nob)}
+.op .tag{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+.op.right .tag{color:var(--ok)}.op.wrong .tag{color:var(--no)}
+.ex{display:none;margin:10px 0 0;font-size:15px;color:var(--mut);border-left:3px solid var(--or);padding-left:10px}
+.done .ex{display:block}
+.q.miss h3::after{content:"Chưa chọn";margin-left:8px;font-size:13px;color:var(--no);font-weight:700}
+.only-wrong .q.good{display:none}
+</style>
+ <ol class="qs" id="qs"></ol>
+
+<style>
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin-top:22px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:0}
+.prog{flex:1 1 160px;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--or);transition:width .25s}
+.cnt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:13px;margin:28px 0 90px}
+</style>
+ <p class="note">Câu hỏi soạn theo QCVN 01:2019/BCT, Luật 42/2024, NĐ 181/2024, TT 23/2024/TT-BCT và tài liệu huấn luyện người quản lý kho VLNCN. Thứ tự đáp án được đảo mỗi lần làm. Bài làm dở được giữ lại trên máy này.</p>
+</main>
+
+<div class="bar"><div class="wrap" style="max-width:820px;padding:0 max(16px,4vw)">
+ <span class="cnt" id="cnt">0/40</span>
+ <span class="prog"><i id="pi"></i></span>
+ <button class="btn pri" id="sub-btn">Nộp bài</button>
+</div></div>
+
+<script>
+{
+const BANK={
+"thu-kho":{name:"Đề thủ kho",sub:"Người được giao quản lý kho (nhóm 3) · khoản 3 Điều 7 NĐ 181/2024",q:[
+["Luật hiện hành về quản lý, sử dụng vũ khí, vật liệu nổ và công cụ hỗ trợ là:","Luật 42/2024/QH15",["Luật 14/2017/QH14","Pháp lệnh 16/2011/UBTVQH12","Luật Phòng cháy chữa cháy"],"Luật 42/2024/QH15 ngày 29/6/2024 thay Luật 14/2017."],
+["Nghị định 181/2024/NĐ-CP có hiệu lực từ ngày:","01/01/2025",["29/6/2024","07/11/2024","31/12/2024"],"Ký 31/12/2024, có hiệu lực 01/01/2025."],
+["Quy chuẩn kỹ thuật quốc gia về an toàn bảo quản, vận chuyển, sử dụng, tiêu hủy VLNCN là:","QCVN 01:2019/BCT",["QCVN 02:2008/BCT","TCVN 9385:2012","QCVN 01:2012/BCT"],"TCVN 9385:2012 là tiêu chuẩn chống sét."],
+["Thủ kho VLNCN thuộc nhóm đối tượng huấn luyện thứ mấy (Điều 5 NĐ 181/2024)?","Nhóm 3",["Nhóm 1","Nhóm 5","Nhóm 6"],"Thủ kho nhóm 3; bảo vệ kho nhóm 6 (người phục vụ)."],
+["Giấy chứng nhận huấn luyện KTAT VLNCN có hiệu lực:","02 năm",["01 năm","03 năm","05 năm"],"02 năm, giá trị toàn quốc; đạt từ 6/10; cấp trong 05 ngày làm việc."],
+["Kho ngầm là kho có lớp phủ sát tường kho dày không nhỏ hơn:","1,0 m",["0,5 m","10 m","15 m"],"Kho ngầm ≥ 1,0 m; kho hầm lò > 15 m."],
+["Chỉ được mở hòm VLNCN ở ngoài ụ bảo vệ hoặc cách nhà kho lớn hơn:","50 m",["15 m","30 m","100 m"],"Mở hòm > 50 m. Cạy mở hòm gỗ ở kho tiêu thụ ≥ 15 m."],
+["Kho tạm nghỉ từ bao nhiêu giờ trở lên thì cửa phải kẹp chì hoặc niêm phong?","12 giờ",["8 giờ","24 giờ","48 giờ"],"Thủ kho quản lý kẹp chì, mẫu lưu tại trụ sở chính."],
+["Sức chứa lớn nhất của 01 nhà kho cố định chứa thuốc nổ nhóm A là:","60 tấn",["30 tấn","120 tấn","720 tấn"],"Nhóm A 60 t; nhóm khác (trừ A, S) 120 t."],
+["Sức chứa lớn nhất của cụm kho tiêu thụ cố định kiểu nổi là:","720 tấn",["120 tấn","3.000 tấn","75 tấn"],"720 t, 500.000 kíp, 300.000 m dây. Cụm dự trữ 3.000 t."],
+["Tường ngăn các buồng chứa nhóm VLNCN không tương thích phải dày và chịu lửa tối thiểu:","22 cm, 60 phút",["11 cm, 30 phút","33 cm, 90 phút","22 cm, 120 phút"],"≥ 22 cm, ≥ 60 phút."],
+["Bàn cấp phát kíp nổ phải lót cao su dày và có gờ gỗ cao:","3 mm; 2 cm",["2 mm; 1 cm","5 mm; 3 cm","10 mm; 5 cm"],"Cao su 3,0 mm, gờ gỗ 2,0 cm."],
+["Biển “Nguy hiểm – Cấm lửa” trên đường vào kho đặt cách kho:","Lớn hơn 50 m",["Lớn hơn 15 m","Lớn hơn 30 m","Lớn hơn 100 m"],"> 50 m. Cấm hút thuốc, lửa trần quanh VLNCN là 100 m."],
+["Đèn pin, đèn ắc quy phòng nổ dùng trong kho có điện áp không lớn hơn:","12 V",["6 V","24 V","220 V"],"Đèn cầm tay ≤ 12 V; đèn chiếu sáng cố định ≤ 220 V."],
+["Kho VLNCN phải cách đường điện cao áp trên không ít nhất:","30 m",["10 m","20 m","50 m"],"≥ 30 m theo phương thẳng đứng."],
+["Điện trở tiếp đất của cột thu sét đánh thẳng không lớn hơn:","10 Ω",["4 Ω","5 Ω","20 Ω"],"Thu sét ≤ 10 Ω; chống tĩnh điện ≤ 5 Ω."],
+["Thủ kho kiểm tra bên ngoài công trình chống sét:","1 tháng/lần và ghi sổ",["1 tuần/lần","1 quý/lần","1 năm/lần"],"Cả công trình kiểm tra hằng năm trước mùa mưa bão."],
+["Thiết bị thu sét đánh thẳng cho kho VLNCN KHÔNG được đặt ở:","Trên mái nhà kho",["Cột độc lập cách kho ≥ 5 m","Ngoài ụ bảo vệ","Cạnh hàng rào"],"Không đặt thu sét trên mái kho, không mắc dây điện trên không vào thu sét."],
+["Thuốc nổ có cân bằng oxy âm (Kcb < 0) khi nổ sinh ra khí độc:","CO",["NO","CO₂","Không sinh khí độc"],"Âm → CO; dương → NO (độc gấp 6,5 lần CO); bằng 0 → nổ hoàn toàn."],
+["Thành phần chiếm tỷ lệ lớn nhất trong thuốc nổ Amonit AD1:","Amoni nitrat",["TNT","Bột gỗ","Dầu diesel"],"Amoni nitrat 82%, TNT 14%, bột gỗ 4%."],
+["Mã phân loại của thuốc nổ ANFO là:","1.5D",["1.1B","1.1D","1.4S"],"ANFO 1.5D; kíp đốt số 8 là 1.1B."],
+["Nhóm tương thích B (kíp, mồi nổ) được bảo quản chung với:","Nhóm B và S",["Nhóm D","Nhóm A","Mọi nhóm"],"B chỉ với B và S; C, D, E chung nhau; A chỉ với A."],
+["Tại kho tiêu thụ, kiểm tra chất lượng VLNCN định kỳ chỉ cần:","Xem xét bên ngoài và kiểm tra điện trở kíp điện",["Thử nổ toàn bộ","Gửi mẫu kiểm định","Không cần kiểm tra"],"Thử nổ định kỳ là việc của kho dự trữ."],
+["Theo Điều 30 QCVN, phụ kiện nổ sau thời hạn sử dụng phải thử định kỳ:","6 tháng/lần",["1 tháng/lần","3 tháng/lần","12 tháng/lần"],"Phụ kiện 6 tháng; thuốc nổ 3 tháng."],
+["Hủy VLNCN bằng đốt, mỗi nguồn cháy không được đốt quá:","10 kg",["1 kg","5 kg","40 kg"],"Đường dẫn lửa ≥ 5 m đặt cuối gió; chỉ đốt khi trời khô ráo."],
+["Thuốc nổ nhũ tương được tiêu hủy bằng phương pháp:","Làm mất tác dụng tại cơ sở sản xuất",["Hòa tan trong nước","Chôn lấp","Đổ xuống sông"],"Hòa tan nước chỉ dùng cho thuốc nổ amoni nitrat không chịu nước và thuốc đen."],
+["Thùng chứa VLNCN dùng để phá đá, quặng có màu:","Xanh",["Vàng","Đỏ","Trắng"],"Vàng/cam: than; xanh: đá, quặng; xanh lá: lưu huỳnh, dầu; đỏ: mỏ không có khí bụi nổ; trắng: mặt đất; đen: chịu nhiệt."],
+["Khối lượng 01 thùng (vỏ + VLNCN) không lớn hơn:","40 kg",["25 kg","30 kg","50 kg"],"≤ 40 kg."],
+["Giá để hòm VLNCN nhóm A và kíp nổ cao không quá:","1,6 m",["1,2 m","1,8 m","2,0 m"],"Giá 1,6 m; chồng nhóm D cao 1,8 m."],
+["Lối đi giữa các giá, chồng VLNCN rộng không nhỏ hơn:","1,3 m",["1,0 m","1,5 m","2,0 m"],"Cách tường > 20 cm; nhập trước xuất trước."],
+["Một người mang xách đồng thời cả thuốc nổ và phụ kiện nổ không quá:","12 kg",["25 kg","40 kg","50 kg"],"Không để chung một túi. Riêng thuốc nổ: mang vác 40 kg, gánh 50 kg."],
+["Hết ca, phương tiện bốc dỡ trong kho phải ra ngoài cách nhà kho:","Không nhỏ hơn 50 m",["Không nhỏ hơn 15 m","Không nhỏ hơn 30 m","Không nhỏ hơn 100 m"],"≥ 50 m."],
+["Sổ thống kê xuất nhập VLNCN (Mẫu 1) phải:","Đánh số trang, đóng dấu giáp lai; mỗi loại một trang; cuối ngày ghi tồn",["Ghi bút chì cho dễ sửa","Ghi chung mọi loại trên một trang","Cuối tháng mới ghi"],"Không bút chì, không tẩy xóa; sửa thì gạch ngang, ghi lý do, ký."],
+["Lệnh xuất VLNCN (Mẫu 3) viết 4 bản; thủ kho lưu:","01 bản",["02 bản","03 bản","Cả 04 bản"],"Thủ kho 1, người nhận 1, kế toán 2."],
+["Thủ kho chỉ được cấp phát VLNCN theo phiếu khi:","Người ký phiếu đã đăng ký chữ ký tại kho",["Có chữ ký của lãnh đạo bất kỳ","Thợ mìn yêu cầu bằng miệng","Bảo vệ xác nhận"],"Chữ ký người có trách nhiệm phải được đăng ký tại kho."],
+["Người được giao quản lý kho VLNCN bắt buộc phải có:","GCN huấn luyện KTAT VLNCN và GCN nghiệp vụ PCCC",["Bằng đại học ngành mỏ","Chứng chỉ thợ mìn","Bằng lái xe"],"Điều 7 Luật 42/2024; ngoài ra có năng lực hành vi dân sự đầy đủ, đạo đức, sức khỏe, không đang bị xử lý."],
+["Kiểm tra đột xuất kho, lỗi nào KHÔNG phải của thủ kho?","Hàng rào bên ngoài kho bị thủng",["Bể cát chữa cháy không xới","Có ắc quy để trong kho thuốc nổ","Thẻ kho bị dập xóa"],"Hàng rào thủng và phơi quần áo trong hàng rào là lỗi của bảo vệ."],
+["Biên chế đội bảo vệ kho VLNCN do chủ đơn vị quyết định sau khi thỏa thuận với:","Công an cấp tỉnh",["UBND xã","Sở Công Thương","Thủ kho"],"Số trạm gác, chó canh gác cũng thỏa thuận với công an tỉnh."],
+["Trong ma trận rủi ro 5×5, rủi ro ở ô 1–8 thì phải:","Dừng hoạt động, bổ sung biện pháp giảm rủi ro",["Tiếp tục hoạt động","Giảm theo ALARP","Chỉ ghi nhận"],"1–8 cao; 9–16 giảm ALARP; 17–20 trung bình; 21–25 thấp."],
+["Khi xảy ra cháy tại kho VLNCN, việc làm đầu tiên là:","Báo động, báo lãnh đạo, gọi cứu hộ 114, sơ tán người",["Chờ lãnh đạo đến","Vào kho chuyển thuốc nổ ra","Giữ bí mật tự xử lý"],"Sau đó cấp cứu, chữa cháy ban đầu khi lửa chưa tới VLNCN, khoanh vùng, báo cáo cơ quan có thẩm quyền."]
+]},
+"bao-ve":{name:"Đề bảo vệ kho",sub:"Người phục vụ liên quan trực tiếp (nhóm 6) · khoản 6 Điều 7 NĐ 181/2024",q:[
+["Bảo vệ kho VLNCN thuộc nhóm đối tượng huấn luyện nào?","Nhóm 6 – người phục vụ liên quan trực tiếp",["Nhóm 3 – người quản lý kho","Nhóm 1 – người quản lý","Không phải huấn luyện"],"Thủ kho nhóm 3, bảo vệ nhóm 6."],
+["Nhóm người phục vụ liên quan trực tiếp gồm:","Bảo vệ, bốc dỡ, vận chuyển, áp tải, điều khiển phương tiện, lấy mẫu thử nghiệm",["Chỉ thợ nổ mìn","Chỉ thủ kho","Chỉ lãnh đạo đơn vị"],"Khoản 6 Điều 5 NĐ 181/2024."],
+["Giấy chứng nhận huấn luyện KTAT VLNCN được cấp khi bài kiểm tra đạt:","Từ 6/10 điểm",["Từ 5/10 điểm","Từ 7/10 điểm","Từ 8/10 điểm"],"Cấp trong 05 ngày làm việc, hiệu lực 02 năm."],
+["Giấy chứng nhận huấn luyện KTAT VLNCN có hiệu lực:","02 năm",["01 năm","03 năm","05 năm"],"Giá trị trên toàn quốc."],
+["Luật đang có hiệu lực về vũ khí, vật liệu nổ và công cụ hỗ trợ là:","Luật 42/2024/QH15",["Luật 14/2017/QH14","Pháp lệnh 16/2011","Nghị định 39/2009"],"Ban hành 29/6/2024."],
+["Chế độ canh gác kho VLNCN là:","Canh gác suốt ngày đêm",["Chỉ ban đêm","Chỉ khi có hàng","Theo giờ hành chính"],"Mọi kho dự trữ, kho tiêu thụ đều phải bảo vệ nghiêm ngặt, canh gác suốt ngày đêm."],
+["Biên chế đội bảo vệ kho do chủ đơn vị quyết định sau khi thỏa thuận với:","Công an cấp tỉnh",["UBND xã","Sở Công Thương","Thủ kho"],"Công an tỉnh, thành phố trực thuộc Trung ương."],
+["Số trạm gác và số chó canh gác của kho phải được thỏa thuận với:","Công an tỉnh",["Chi cục kiểm lâm","Đội thợ mìn","Không cần thỏa thuận"],"Theo tài liệu huấn luyện, phần chế độ bảo vệ kho."],
+["Chó canh gác kho VLNCN thường được:","Nhốt hoặc xích trong trạm nhốt cố định",["Thả tự do trong kho","Không được dùng","Để trong buồng chứa thuốc nổ"],"Dùng để tăng cường bảo vệ, nhốt hoặc xích ở trạm cố định."],
+["Kế hoạch trang bị, phân công, tín hiệu, hiệu lệnh, phối hợp giữa các trạm gác khi kho bị xâm nhập phải:","Được cơ quan bảo vệ cấp trên phê duyệt",["Do bảo vệ tự đặt","Không cần lập","Do thợ mìn quyết định"],"Thực hiện theo kế hoạch đã được cấp trên phê duyệt."],
+["Tại các trạm gác của kho VLNCN phải trang bị:","Điện thoại liên lạc với lãnh đạo đơn vị, cơ quan PCCC, công an địa phương",["Chỉ còi","Không cần trang bị gì","Radio giải trí"],"Để liên lạc kịp thời khi có sự cố."],
+["Nội dung công tác bảo vệ kho VLNCN gồm:","Kiểm tra ra vào đúng quy định; ngăn chặn, loại trừ kịp thời mọi hành vi xâm nhập lấy trộm",["Cấp phát VLNCN cho thợ mìn","Ghi sổ xuất nhập","Thử nổ VLNCN"],"Cấp phát, ghi sổ là việc của thủ kho."],
+["Người làm công tác bảo vệ kho phải:","Có thể lực tốt, được huấn luyện nghiệp vụ, sử dụng thành thạo vũ khí, nắm kiến thức cơ bản về VLNCN",["Chỉ cần biết đọc biết viết","Là thợ nổ mìn","Có bằng lái xe tải"],"Theo phần chế độ bảo vệ kho."],
+["Khi nhận ca, bảo vệ phải kiểm tra:","Phương tiện thông tin liên lạc, hệ thống tín hiệu, trang thiết bị PCCC",["Sổ sách kế toán","Chất lượng thuốc nổ","Điện trở kíp điện"],"Đồng thời ghi sổ theo dõi người ra vào kho."],
+["Trong đề mẫu, lỗi nào là lỗi của bảo vệ?","Hàng rào bên ngoài nhà kho bị thủng",["Bể cát chữa cháy không xới","Thẻ kho bị dập xóa","Hòm thuốc nổ đổ xuống sàn"],"Các lỗi trong kho và phương tiện PCCC là lỗi thủ kho."],
+["Lỗi nào sau đây thuộc trách nhiệm bảo vệ?","Có quần áo phơi trong hàng rào kho",["Có ắc quy trong kho thuốc nổ","Giá để hòm kíp gãy chân","Bình CO₂ không đủ trọng lượng"],"Đề mẫu: hàng rào thủng và phơi quần áo trong hàng rào là lỗi bảo vệ."],
+["Không được hút thuốc, dùng ngọn lửa trần cách chỗ để VLNCN gần hơn:","100 m",["15 m","30 m","50 m"],"Theo đáp án đề mẫu. 50 m là biển “Cấm lửa”."],
+["Biển “Nguy hiểm – Cấm lửa” đặt ở đâu?","Trên đường vào kho, cách kho lớn hơn 50 m",["Trên cửa kho","Cách kho 10 m","Trong buồng cấp phát"],"> 50 m."],
+["Chữ “Thuốc nổ – Cấm lửa” trên kho lưu động ngoài trời cao không nhỏ hơn:","15 cm",["5 cm","7 cm","30 cm"],"Ngoài trời ≥ 15 cm; trong nhà và thùng xách tay ≥ 7 cm; chữ màu đỏ."],
+["Biểu trưng chống cháy nổ trên thùng VLNCN có màu:","Đỏ",["Xanh","Vàng","Đen"],"Các biểu trưng khác có màu tương phản với nền thùng."],
+["Trong mã phân loại 1.1B in trên nhãn kíp, chữ B cho biết:","Nhóm tương thích (được để chung với nhóm nào)",["Năm sản xuất","Màu thùng","Trọng lượng thùng"],"Số 1.1 là mức nguy hiểm; chữ là nhóm tương thích. Kíp nhóm B không để chung với thuốc nổ."],
+["Kho VLNCN phải luôn được khóa chắc chắn, trừ khi:","Cấp phát hoặc kiểm tra",["Ban ngày","Có bảo vệ đứng gác","Giờ hành chính"],"Kho có mái che, cửa kín, luôn khóa."],
+["Kho tạm nghỉ từ bao nhiêu giờ trở lên thì cửa phải kẹp chì hoặc niêm phong?","12 giờ",["6 giờ","24 giờ","72 giờ"],"Bảo vệ kiểm tra niêm phong khi nhận ca."],
+["Không được lưu VLNCN qua đêm tại:","Khu vực bãi nổ",["Kho cố định","Kho lưu động đã được chấp thuận","Kho dự trữ"],"VLNCN thừa phải đưa về kho."],
+["Bãi trống làm kho VLNCN chỉ được dùng tối đa:","20 ngày đêm",["5 ngày đêm","10 ngày đêm","30 ngày đêm"],"Chỉ khi nổ mìn 01 lần; bục kê cao 20 cm; cách nơi nổ ≥ 300 m."],
+["Trong phạm vi 50 m xung quanh bãi trống làm kho phải:","Dọn sạch các loại vật liệu có thể cháy",["Trồng cây che chắn","Để xe chờ","Dựng lán nghỉ"],"Phụ kiện nổ xếp đống riêng cách đống thuốc nổ ≥ 25 m."],
+["VLNCN xếp tạm ở ga, bến (không có nhà riêng) phải:","Cách đường sắt ≥ 25 m, không quá 05 ngày, che bạt kín, có lực lượng bảo vệ canh gác",["Cách 10 m, không quá 10 ngày","Cách 50 m, không quá 1 tháng","Không có quy định"],"Vị trí xếp phải bảo đảm an ninh, an toàn, PCCC."],
+["Vị trí bốc dỡ VLNCN phải:","Có biển báo giới hạn khu vực, không cho người không liên quan vào, có lực lượng bảo vệ",["Ai cũng được vào","Không cần biển báo","Bốc dỡ chung với hàng khác"],"Theo Điều 24 QCVN 01:2019."],
+["Bốc dỡ VLNCN vào ban đêm thì:","Chỉ dùng đèn điện; thiết bị điện không phòng nổ cách nơi bốc dỡ ≥ 50 m",["Được dùng đuốc","Dùng đèn dầu","Soi bằng bật lửa"],"Nơi bốc dỡ phải đủ ánh sáng."],
+["Ô tô chở VLNCN phải có:","Người áp tải",["Không cần ai ngoài lái xe","Công an dẫn đường bắt buộc","Thợ mìn ngồi thùng xe"],"Kèm giấy phép vận chuyển, biểu trưng hàng nguy hiểm."],
+["Đoàn từ 02 xe ô tô chở VLNCN trở lên phải có:","Ít nhất 02 người áp tải, ngồi cabin xe đầu và xe cuối",["01 người áp tải","Không cần áp tải","03 người ở xe giữa"],"Người thứ nhất ở xe đi đầu, người thứ hai ở xe cuối."],
+["Phương tiện nào KHÔNG được dùng để chở VLNCN?","Ô tô chạy bằng gas",["Ô tô tải có giấy phép vận chuyển","Ô tô có người áp tải","Ô tô có biểu trưng hàng nguy hiểm"],"Cấm: ô tô gas, xe buýt, xe ray điện, ô tô tự đổ, ô tô điện chở kíp điện."],
+["Xe chở VLNCN chỉ được dừng, đỗ cách khu dân cư đông người không nhỏ hơn:","200 m",["50 m","100 m","500 m"],"Khi dừng phải tắt máy, chèn chống trôi xe."],
+["Gặp đám cháy trên đường vận chuyển VLNCN, xe phải:","Dừng cách đám cháy ≥ 200 m, cách ngọn lửa ≥ 50 m; chỉ đi qua khi đã dập tắt",["Tăng tốc đi qua","Dừng sát để quan sát","Quay đầu giữa đường"],"Theo Điều 24 QCVN 01:2019."],
+["Tốc độ tối đa của ô tô chở VLNCN trên đường cao tốc là:","80 km/h",["60 km/h","100 km/h","120 km/h"],"Các đường khác theo Luật Giao thông đường bộ."],
+["Đoàn ô tô chở VLNCN khi lên hoặc xuống dốc phải cách nhau:","300 m",["50 m","100 m","200 m"],"Đường bằng 50 m. Không dừng, đỗ trên dốc."],
+["Muốn sửa chữa phương tiện chở VLNCN thì phải:","Dỡ hết VLNCN, để cách phương tiện lớn hơn 100 m",["Sửa ngay khi đang chở","Để VLNCN cách 10 m","Chỉ cần tắt máy"],"Theo Điều 24 QCVN 01:2019."],
+["Khi mở khóa hoặc kẹp chì toa, khoang chở VLNCN phải có mặt:","Người áp tải",["Chỉ trưởng ga","Bất kỳ ai","Công nhân bốc xếp"],"Kiểm tra bên ngoài trước khi mở."],
+["Phát hiện bao, hòm VLNCN bị hư hỏng hoặc thiếu khi bốc dỡ thì:","Lập biên bản, đưa bao hòm hư hỏng ra cách chỗ bốc dỡ 50 m để đóng gói lại",["Để nguyên tại chỗ","Vứt bỏ","Mở ra kiểm đếm ngay tại chỗ bốc dỡ"],"Theo Điều 24 QCVN 01:2019."],
+["Xe chở VLNCN gặp sự cố, tai nạn trên đường thì người áp tải, người lái phải:","Khoanh vùng an toàn, cảnh báo, ngăn người tụ tập và xâm nhập, thông báo chính quyền địa phương",["Bỏ xe đi","Gọi người đến xem","Tự sửa giữa đường"],"Để được hỗ trợ, xử lý kịp thời."]
+]}};
+
+const LS="vlncn-quiz-v1";
+let store={};try{store=JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){store={}}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store))}catch(e){}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const qs=document.getElementById("qs"),res=document.getElementById("res"),cnt=document.getElementById("cnt"),pi=document.getElementById("pi"),sub=document.getElementById("sub"),btn=document.getElementById("sub-btn");
+let key="thu-kho";
+
+function state(k){
+ if(!store[k]||!store[k].order||store[k].order.length!==BANK[k].q.length){
+  store[k]={order:BANK[k].q.map(q=>shuf([q[1],...q[2]])),ans:{},done:false,onlyWrong:false};save();
+ }
+ return store[k];
+}
+
+function render(){
+ const B=BANK[key],S=state(key);
+ document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.k===key?"true":"false"));
+ sub.textContent=B.sub;
+ qs.classList.toggle("only-wrong",!!(S.done&&S.onlyWrong));
+ qs.innerHTML=B.q.map((q,i)=>{
+  const a=S.ans[i];const ok=a===q[1];
+  const cls=["q",S.done?"done":"",S.done?(ok?"good":"bad"):"",S.done&&a==null?"miss":""].join(" ");
+  const ops=S.order[i].map((o,j)=>{
+   let c="op",tag="";
+   if(S.done){if(o===q[1]){c+=" right";tag="Đáp án đúng"}else if(o===a){c+=" wrong";tag="Bạn chọn"}}
+   return `<label class="${c}"><input type="radio" name="q${i}" id="${key}-q${i}-${j}" value="${j}" ${o===a?"checked":""} ${S.done?"disabled":""}><span>${esc(o)}</span>${tag?`<span class="tag">${tag}</span>`:""}</label>`;
+  }).join("");
+  return `<li class="${cls}"><h3><span>Câu ${i+1}.</span>${esc(q[0])}</h3>${ops}<p class="ex">${esc(q[3])}</p></li>`;
+ }).join("");
+ progress();showRes();
+}
+
+function progress(){
+ const S=state(key),n=Object.keys(S.ans).length,t=BANK[key].q.length;
+ cnt.textContent=`${n}/${t} câu`;pi.style.width=(n/t*100)+"%";
+ btn.textContent=S.done?"Làm lại đề này":"Nộp bài";
+}
+
+function showRes(){
+ const B=BANK[key],S=state(key);
+ if(!S.done){res.className="res";res.innerHTML="";return}
+ const right=B.q.filter((q,i)=>S.ans[i]===q[1]).length,t=B.q.length,pass=right>=Math.ceil(t*0.6);
+ res.className="res on "+(pass?"pass":"fail");
+ res.innerHTML=`<div class="big">${right}/${t}</div><div><b>${pass?"Đạt":"Chưa đạt"}</b><br>Tương đương ${(right/t*10).toFixed(1).replace(".",",")}/10 điểm. Cần đúng từ ${Math.ceil(t*0.6)} câu để đạt.</div><div class="act"><button class="btn" id="tw">${S.onlyWrong?"Xem tất cả câu":"Chỉ xem câu sai"}</button><button class="btn pri" id="again">Làm lại đề này</button></div>`;
+ document.getElementById("tw").onclick=()=>{S.onlyWrong=!S.onlyWrong;save();render()};
+ document.getElementById("again").onclick=reset;
+}
+
+function reset(){delete store[key];save();render();window.scrollTo({top:0,behavior:"smooth"})}
+
+qs.addEventListener("change",e=>{
+ const r=e.target;if(r.type!=="radio")return;
+ const S=state(key),i=+r.name.slice(1);
+ S.ans[i]=S.order[i][+r.value];save();progress();
+});
+
+btn.onclick=()=>{
+ const S=state(key);
+ if(S.done){reset();return}
+ const left=BANK[key].q.length-Object.keys(S.ans).length;
+ if(left>0&&btn.dataset.warn!=="1"){btn.dataset.warn="1";btn.textContent=`Còn ${left} câu trống – bấm lần nữa để nộp`;setTimeout(()=>{btn.dataset.warn="";progress()},4000);return}
+ btn.dataset.warn="";S.done=true;save();render();res.scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+function route(){const h=location.hash.slice(1);key=BANK[h]?h:"thu-kho";render()}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{if(location.hash.slice(1)!==t.dataset.k)location.hash=t.dataset.k;else route()});
+addEventListener("hashchange",route);
+route();
+}
+</script>
+</body>
+</html>
