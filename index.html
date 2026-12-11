@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f26a1b">
 <title>Trắc nghiệm kho VLNCN</title>
-<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu riêng cho thủ kho và cho bảo vệ kho. Người làm chọn đáp án và thấy ngay đúng sai kèm giải thích và mẹo nhớ, rồi xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
+<meta name="claude:search" content="Trang làm bài trắc nghiệm ôn kiểm tra kỹ thuật an toàn vật liệu nổ công nghiệp, gồm hai đề 40 câu cho thủ kho và một đề 40 câu cho bảo vệ kho. Người làm chọn đáp án và thấy ngay đúng sai kèm giải thích và mẹo nhớ, rồi xem điểm, đạt hay chưa đạt và lời giải từng câu. Giao diện kiểu phiếu kiểm tra an toàn với dải màu cam cảnh báo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button{font:inherit;cursor:pointer}
  <div class="wrap">
   <div>
    <h1>Trắc nghiệm an toàn kho vật liệu nổ</h1>
-   <p>Hai đề, mỗi đề 40 câu. Đúng từ 24 câu (6/10) là đạt, theo ngưỡng cấp giấy chứng nhận của NĐ 181/2024.</p>
+   <p>Ba đề, mỗi đề 40 câu: hai đề thủ kho, một đề bảo vệ kho. Đúng từ 24 câu (6/10) là đạt, theo ngưỡng cấp giấy chứng nhận của NĐ 181/2024.</p>
   </div>
   <svg class="dia" viewBox="0 0 100 100" aria-hidden="true">
    <rect x="16" y="16" width="68" height="68" rx="4" transform="rotate(45 50 50)" fill="#fff" stroke="#140a03" stroke-width="4"/>
@@ -57,8 +57,9 @@ button{font:inherit;cursor:pointer}
 
 <main class="wrap">
  <div class="tabs" role="tablist">
-  <button class="tab" role="tab" id="t-thu-kho" data-k="thu-kho">Đề thủ kho</button>
-  <button class="tab" role="tab" id="t-bao-ve" data-k="bao-ve">Đề bảo vệ kho</button>
+  <button class="tab" role="tab" id="t-thu-kho" data-k="thu-kho">Thủ kho 1</button>
+  <button class="tab" role="tab" id="t-thu-kho-2" data-k="thu-kho-2">Thủ kho 2</button>
+  <button class="tab" role="tab" id="t-bao-ve" data-k="bao-ve">Bảo vệ kho</button>
  </div>
  <p class="meta" id="sub"></p>
 
@@ -178,6 +179,48 @@ const BANK={
 ["Trong ma trận rủi ro 5×5, rủi ro ở ô 1–8 thì phải:","Dừng hoạt động, bổ sung biện pháp giảm rủi ro",["Tiếp tục hoạt động","Giảm theo ALARP","Chỉ ghi nhận"],"1–8 cao; 9–16 giảm ALARP; 17–20 trung bình; 21–25 thấp."],
 ["Khi xảy ra cháy tại kho VLNCN, việc làm đầu tiên là:","Báo động, báo lãnh đạo, gọi cứu hộ 114, sơ tán người",["Chờ lãnh đạo đến","Vào kho chuyển thuốc nổ ra","Giữ bí mật tự xử lý"],"Sau đó cấp cứu, chữa cháy ban đầu khi lửa chưa tới VLNCN, khoanh vùng, báo cáo cơ quan có thẩm quyền."]
 ]},
+"thu-kho-2":{name:"Đề thủ kho 2",sub:"Đề thủ kho thứ hai, câu hỏi khác đề 1 · khoản 3 Điều 7 NĐ 181/2024",q:[
+["Văn bản quy định xử phạt vi phạm hành chính trong lĩnh vực hóa chất và VLNCN được nhắc trong tài liệu là:", "Nghị định 275/2026/NĐ-CP", ["Nghị định 181/2024/NĐ-CP", "Thông tư 23/2024/TT-BCT", "QCVN 01:2019/BCT"], "NĐ 181/2024 quy định chi tiết Luật; TT 23/2024 quy định quản lý, sử dụng; QCVN 01:2019 là quy chuẩn an toàn."],
+["Danh mục VLNCN được phép sản xuất, kinh doanh, sử dụng tại Việt Nam nằm ở:", "Phụ lục I Thông tư 23/2024/TT-BCT", ["Phụ lục IX Thông tư 23/2024/TT-BCT", "Điều 7 Luật 42/2024", "Phụ lục 9 QCVN 01:2019/BCT"], "Phụ lục IX là kế hoạch ứng cứu khẩn cấp; Phụ lục 9 QCVN là lý lịch kho."],
+["Văn bản nào ĐÃ bị thay thế, không còn áp dụng?", "Nghị định 71/2018/NĐ-CP", ["Nghị định 181/2024/NĐ-CP", "Luật 42/2024/QH15", "QCVN 01:2019/BCT"], "Luật 14/2017, NĐ 71/2018, TT 13/2018 là văn bản cũ."],
+["Theo Điều 5 NĐ 181/2024, có bao nhiêu nhóm đối tượng phải huấn luyện KTAT VLNCN?", "07 nhóm", ["05 nhóm", "06 nhóm", "08 nhóm"], "Người quản lý; lao động sản xuất; thủ kho; chỉ huy nổ mìn; thợ mìn; người phục vụ; người phân tích, thử nghiệm."],
+["Sau khi kiểm tra đạt, giấy chứng nhận huấn luyện KTAT VLNCN được cấp trong:", "05 ngày làm việc", ["03 ngày làm việc", "10 ngày làm việc", "30 ngày"], "Đạt từ 6/10 điểm; giấy có hiệu lực 02 năm."],
+["Cấp lại giấy chứng nhận khi bị mất, hư hỏng hoặc thay đổi thông tin được giải quyết trong:", "03 ngày làm việc", ["05 ngày làm việc", "10 ngày làm việc", "15 ngày làm việc"], "Giấy cấp lại giữ thời hạn hiệu lực như giấy cũ."],
+["Đơn vị được cấp giấy phép sử dụng VLNCN phải thông báo bằng văn bản cho UBND tỉnh trước khi hoạt động ít nhất:", "10 ngày", ["03 ngày", "05 ngày", "30 ngày"], "Áp dụng với giấy phép do Bộ Công Thương, Bộ Quốc phòng cấp."],
+["Điều kiện về quy mô của đơn vị sử dụng VLNCN là dùng thuốc nổ trong 01 quý từ:", "500 kg trở lên", ["100 kg trở lên", "1 tấn trở lên", "5 tấn trở lên"], "Trừ trường hợp thử nghiệm, thăm dò, đánh giá địa chất và khai thác đá ốp lát."],
+["Tổ chức dùng VLNCN để nghiên cứu, học tập được bảo quản tối đa:", "20 kg thuốc nổ, 500 kíp nổ", ["50 kg thuốc nổ, 1.000 kíp", "10 kg thuốc nổ, 100 kíp", "100 kg thuốc nổ, 5.000 kíp"], "Bảo quản trong kho lưu động đặt ở phòng riêng."],
+["Kho hầm lò là kho ngầm có lớp phủ dày:", "Lớn hơn 15 m", ["Từ 1 m đến 5 m", "Lớn hơn 5 m", "Lớn hơn 50 m"], "Kho ngầm ≥ 1,0 m; kho hầm lò > 15 m."],
+["Loại kho nào được dùng làm kho dự trữ?", "Chỉ kho cố định", ["Kho lưu động", "Bãi trống", "Bất kỳ kho nào có mái che"], "Kho lưu động dùng làm kho tiêu thụ; bãi trống chỉ dùng tạm tối đa 20 ngày đêm."],
+["Sức chứa lớn nhất của cụm kho dự trữ là:", "3.000 tấn thuốc nổ, 7.500.000 kíp, 1.500.000 m dây nổ", ["720 tấn thuốc nổ, 500.000 kíp, 300.000 m dây nổ", "120 tấn thuốc nổ", "75 tấn thuốc nổ, 100.000 kíp"], "720 t là cụm kho tiêu thụ kiểu nổi; 75 t là cụm kho lưu động."],
+["Sức chứa lớn nhất của 01 kho lưu động là:", "30 tấn thuốc nổ", ["20 tấn", "60 tấn", "75 tấn"], "Cả cụm kho lưu động không quá 75 t, 100.000 kíp, 50.000 m dây nổ."],
+["Kho ngầm, kho hầm lò chứa thuốc nổ không quá lượng tiêu thụ trong:", "07 ngày đêm", ["03 ngày đêm", "12 ngày đêm", "30 ngày đêm"], "Thuốc nổ 7 ngày đêm; phụ kiện nổ 12 ngày đêm."],
+["Trong kho ngầm, kho hầm lò, mỗi buồng chứa không quá:", "2,0 tấn thuốc nổ", ["400 kg thuốc nổ", "3,0 tấn thuốc nổ", "5,0 tấn thuốc nổ"], "Mỗi ngách không quá 400 kg thuốc nổ hoặc 15.000 kíp."],
+["Tại kho tiêu thụ, chỉ được cạy mở hoặc đóng lại hòm gỗ chứa VLNCN ở vị trí cách nhà kho:", "Không nhỏ hơn 15 m", ["Không nhỏ hơn 5 m", "Không nhỏ hơn 30 m", "Ngay trong nhà kho"], "Còn mở hòm nói chung: ngoài ụ bảo vệ hoặc cách nhà kho > 50 m."],
+["Kho chỉ có 01 buồng cấp phát VLNCN thì phải:", "Cấp phát thuốc nổ riêng, kíp nổ riêng, không để chung kíp và thuốc nổ trong buồng", ["Cấp chung thuốc nổ và kíp cho nhanh", "Cấp phát ngoài trời", "Ngừng cấp phát"], "Bình thường cấp phát trong buồng đệm hoặc buồng cấp phát."],
+["Kho lưu động không có buồng đệm, buồng cấp phát thì cấp phát kíp nổ rời ở nơi cách kho:", "Lớn hơn 15 m", ["Lớn hơn 5 m", "Lớn hơn 50 m", "Ngay cửa kho"], "Không cấp phát kíp rời ngay tại kho lưu động."],
+["Phương tiện chạy ắc quy dùng bốc dỡ trong kho, nếu thiết bị điện không phải loại phòng nổ thì phải làm kín đạt cấp bảo vệ:", "IP 54 trở lên", ["IP 20 trở lên", "IP 44 trở lên", "Không yêu cầu"], "Xe động cơ đốt trong phải có bộ dập tàn lửa ống xả."],
+["Không được đặt thiết bị đốt điện hoặc đốt nhiên liệu hóa thạch, gỗ cách nhà kho VLNCN nhỏ hơn:", "50 m", ["15 m", "30 m", "100 m"], "Phải có bộ phận thu tàn lửa từ ống xả."],
+["Hộp điện (công tắc, cầu chì, ổ cắm) đặt ngoài nhà kho phải cách nhà kho không nhỏ hơn:", "7 m, cáp từ hộp vào kho đi ngầm", ["2 m, cáp đi nổi", "15 m, cáp đi trên không", "Đặt ngay trong kho"], "Đèn chiếu sáng cố định ≤ 220 V; không cho dây điện đi phía trên kho."],
+["Kho có kết cấu kim loại hoặc chứa VLNCN trong hòm kim loại phải chống cảm ứng tĩnh điện, điện trở nối đất không lớn hơn:", "5 Ω", ["10 Ω", "20 Ω", "50 Ω"], "Thu sét đánh thẳng ≤ 10 Ω."],
+["Đoạn cáp ngầm dẫn điện vào nhà kho VLNCN (tính từ điểm bắt đầu đi ngầm) không nhỏ hơn:", "100 m", ["30 m", "50 m", "200 m"], "Điểm chuyển từ dây trên không sang cáp ngầm tiếp đất ≤ 5 Ω."],
+["Đầu thu sét phải thay mới khi bị rỉ quá bao nhiêu tiết diện ngang?", "30%", ["10%", "20%", "50%"], "Cột đỡ bằng gỗ mục quá 30% tiết diện cũng phải thay."],
+["Dây dẫn điện sét phải thay thế khi có chỗ tiết diện nhỏ hơn:", "50 mm²", ["16 mm²", "25 mm²", "100 mm²"], "16 mm² là ngưỡng thay của lưới chống cảm ứng tĩnh điện."],
+["Ba dạng biến đổi hóa học của chất nổ là:", "Kích nổ, cháy, nhiệt phân", ["Bay hơi, ngưng tụ, đông đặc", "Oxy hóa, khử, trung hòa", "Hòa tan, kết tủa, thăng hoa"], "Đa số chất nổ khi tăng áp lực thì nhiệt phân có thể chuyển thành kích nổ."],
+["Thuốc nổ ANFO gồm:", "94% amoni nitrat và 5–6% dầu diesel", ["82% amoni nitrat, 14% TNT, 4% bột gỗ", "75% kali nitrat, 15% than, 10% lưu huỳnh", "100% TNT"], "82/14/4 là Amonit AD1; 75/15/10 là thuốc đen. ANFO không dùng nơi có khí, bụi nổ."],
+["Mồi nổ theo tài liệu có thời hạn sử dụng:", "5 năm", ["1 năm", "2 năm", "10 năm"], "Tốc độ nổ không nhỏ hơn 7.200 m/s; tỷ trọng ≥ 1,6 g/cm³."],
+["VLNCN nhận thẳng từ nhà máy, có đủ chứng chỉ chất lượng, bao bì nguyên vẹn, còn thời hạn bảo hành thì:", "Không cần phải thử", ["Phải thử nổ toàn bộ", "Phải gửi mẫu đi kiểm định", "Phải mở từng hòm kiểm đếm"], "Kho dự trữ định kỳ thử nổ; kho tiêu thụ xem bên ngoài và đo điện trở kíp điện."],
+["Việc thử VLNCN do ai thực hiện, dưới sự chỉ huy của ai?", "Thợ mìn, nhân viên thí nghiệm, dưới sự chỉ huy của trưởng kho", ["Bảo vệ, dưới sự chỉ huy của trưởng ca", "Kế toán, dưới sự chỉ huy của giám đốc", "Lái xe, dưới sự chỉ huy của người áp tải"], "Kiểm tra và thử theo Phụ lục L của Quy chuẩn."],
+["Phải kiểm tra, thử nghiệm đột xuất VLNCN (không phụ thuộc hạn dùng) khi:", "Thấy khô cứng, chảy nước, rách bao hoặc nổ mìn bị mìn câm, nổ không hoàn toàn", ["Có đoàn khách tham quan", "Đổi thủ kho", "Trời nắng nóng kéo dài"], "VLNCN quá hạn mà chưa thử lại đạt yêu cầu thì không được dùng."],
+["Phương pháp hủy bằng hòa tan trong nước chỉ áp dụng cho:", "Thuốc nổ chứa amoni nitrat không chịu nước và thuốc đen", ["Kíp nổ điện", "Thuốc nổ nhũ tương", "Dây nổ"], "Chất không hòa tan lắng đọng phải thu gom, hủy bằng cách đốt."],
+["Trường hợp nào KHÔNG phải lập biên bản hủy?", "Hủy mẩu dây cháy chậm, dây nổ, thuốc nổ rơi vãi gom cuối ca, khối lượng không quá 1,0 kg", ["Hủy 5 kg thuốc nổ quá hạn", "Hủy một hòm kíp hỏng", "Hủy VLNCN là tang vật vi phạm"], "Trường hợp này chỉ cần lệnh của người quản lý, có cán bộ an toàn và ghi sổ theo dõi."],
+["VLNCN thừa trong quá trình nạp mìn được phép tiêu hủy khi không lớn hơn:", "01 kg thuốc nổ và 05 kíp nổ, có lập biên bản", ["10 kg thuốc nổ và 50 kíp", "5 kg thuốc nổ và 20 kíp", "Không được hủy, phải để lại bãi nổ"], "Không được lưu VLNCN qua đêm tại bãi nổ."],
+["Nội dung nào KHÔNG bắt buộc có trên nhãn bao bì bảo quản VLNCN?", "Giá bán", ["Mã phân loại VLNCN", "Hạn sử dụng", "Tên, địa chỉ tổ chức sản xuất"], "Nhãn gồm tên loại, nhà sản xuất, khối lượng, ngày sản xuất, hạn dùng, thành phần, mã phân loại, biểu trưng, hướng dẫn."],
+["Dụng cụ dùng khi làm việc với hòm, thùng VLNCN phải:", "Làm bằng vật liệu không phát sinh tia lửa (trừ tuốc nơ vít vặn đinh vít)", ["Bằng thép cứng cho bền", "Dùng búa sắt, xà beng", "Bất kỳ loại nào"], "Thùng VLNCN không quá 40 kg; túi, hộp trong thùng xếp khít nhau."],
+["Chồng VLNCN nhóm D, dây cháy chậm được xếp với kích thước tối đa:", "Rộng 2 m, dài 5 m, cao 1,8 m", ["Rộng 1,3 m, dài 4 m, cao 1,6 m", "Rộng 3 m, dài 6 m, cao 2 m", "Rộng 2 m, dài 10 m, cao 1,5 m"], "Các giá, chồng cách tường kho > 20 cm; lối đi ≥ 1,3 m."],
+["Chân ụ bảo vệ kho cố định cách tường nhà kho trong khoảng:", "Lớn hơn 1 m và không quá 6 m", ["0,5 m đến 1 m", "6 m đến 10 m", "Sát tường nhà kho"], "Không dùng than cám, than bùn đắp ụ; giữa chân ụ và tường phải có rãnh thoát nước."],
+["Ai có trách nhiệm thống kê VLNCN đã xuất, nhập trên cơ sở phiếu của thủ kho và trình lãnh đạo ký duyệt?", "Kế toán đơn vị", ["Bảo vệ", "Thợ mìn", "Chỉ huy nổ mìn"], "Thủ kho ghi sổ kho; kế toán thống kê và lưu 2 bản lệnh xuất."],
+["Lãnh đạo đơn vị cử người kiểm tra việc ghi chép sổ xuất nhập VLNCN tại kho định kỳ:", "Mỗi tháng 1 lần", ["Mỗi tuần 1 lần", "Mỗi quý 1 lần", "Mỗi năm 1 lần"], "Phát hiện thiếu, thừa phải báo ngay lãnh đạo đơn vị để truy tìm nguyên nhân."]
+]},
 "bao-ve":{name:"Đề bảo vệ kho",sub:"Người phục vụ liên quan trực tiếp (nhóm 6) · khoản 6 Điều 7 NĐ 181/2024",q:[
 ["Bảo vệ kho VLNCN thuộc nhóm đối tượng huấn luyện nào?","Nhóm 6 – người phục vụ liên quan trực tiếp",["Nhóm 3 – người quản lý kho","Nhóm 1 – người quản lý","Không phải huấn luyện"],"Thủ kho nhóm 3, bảo vệ nhóm 6."],
 ["Nhóm người phục vụ liên quan trực tiếp gồm:","Bảo vệ, bốc dỡ, vận chuyển, áp tải, điều khiển phương tiện, lấy mẫu thử nghiệm",["Chỉ thợ nổ mìn","Chỉ thủ kho","Chỉ lãnh đạo đơn vị"],"Khoản 6 Điều 5 NĐ 181/2024."],
@@ -263,6 +306,48 @@ const TIPS={
 "Bảo vệ cầm vũ khí nên thỏa thuận với công an tỉnh.",
 "Số ô càng nhỏ càng nguy: 1–8 là dừng.",
 "Báo, gọi, sơ tán trước; chữa cháy sau.",
+],
+"thu-kho-2":[
+"275 là phạt; 181 là hướng dẫn; 23 là quản lý; 01 là quy chuẩn.",
+"Phụ lục I = danh mục (số một, đứng đầu); Phụ lục IX = ứng cứu.",
+"Cứ thấy năm 2017, 2018 là văn bản cũ.",
+"Bảy nhóm; thủ kho số 3, bảo vệ số 6.",
+"Cấp mới 5 ngày, cấp lại 3 ngày.",
+"Cấp lại nhanh hơn: 3 ngày.",
+"Báo tỉnh trước 10 ngày.",
+"Nửa tấn một quý.",
+"Học tập: 20 kg, 500 kíp.",
+"Ngầm 1 m, hầm lò 15 m.",
+"Dự trữ phải cố định.",
+"Dự trữ 3.000 > tiêu thụ 720 > lưu động 75.",
+"Một kho lưu động 30, cả cụm 75.",
+"7 ngày thuốc, 12 ngày phụ kiện.",
+"Buồng 2 tấn, ngách 400 kg.",
+"Cạy hòm gỗ 15 m, mở hòm 50 m.",
+"Một buồng thì chia lượt: thuốc riêng, kíp riêng.",
+"Kíp rời ở kho lưu động: ra xa 15 m.",
+"IP 54: chống bụi, chống nước bắn.",
+"Lửa và máy đốt cách 50 m.",
+"Hộp điện 7 m, cáp đi ngầm.",
+"Tĩnh điện 5, thu sét 10.",
+"Cáp ngầm 100 m.",
+"Rỉ quá 30% là thay.",
+"Dây sét 50, lưới tĩnh điện 16.",
+"Nổ – cháy – nóng chậm (nhiệt phân).",
+"ANFO = phân đạm + dầu diesel, tỷ lệ 94:6.",
+"Mồi nổ dùng 5 năm.",
+"Hàng chuẩn từ nhà máy, còn bảo hành: khỏi thử.",
+"Thử nổ: thợ mìn làm, trưởng kho chỉ huy.",
+"Nghi ngờ chất lượng hay mìn câm là thử ngay.",
+"Nước chỉ hòa tan được loại không chịu nước và thuốc đen.",
+"Rơi vãi dưới 1 kg cuối ca: chỉ ghi sổ.",
+"Thừa khi nạp: 1 kg + 5 kíp, có biên bản.",
+"Nhãn không ghi giá.",
+"Chỉ tuốc nơ vít là được bằng kim loại.",
+"Chồng thuốc: 2 – 5 – 1,8.",
+"Chân ụ 1 đến 6 m.",
+"Thủ kho ghi sổ, kế toán thống kê.",
+"Mỗi tháng kiểm sổ một lần."
 ],
 "bao-ve":[
 "Thủ kho nhóm 3, bảo vệ nhóm 6.",
